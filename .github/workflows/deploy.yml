@@ -35,4 +35,4 @@ jobs:
 
       - name: Deploy
         if: steps.chk.outputs.ok == 'true'
-        run: npx --yes wrangler@4 deploy --assets dist --name nexoraresearch-cosmetics --compatibility-date 2026-12-09
+        run: npx --yes wrangler@4 deploy --assets dist --name cosmetics --compatibility-date 2026-12-09
