@@ -131,7 +131,12 @@ footer.f .fine{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1
 .hero>div:first-child{padding:80px 0}
 .heroimg{width:100%;height:100%;min-height:640px;max-height:760px;object-fit:cover;object-position:center top;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
 @media(max-width:960px){.hero{padding-left:32px;gap:16px}.hero h1{font-size:clamp(40px,7vw,72px)}.hero>div:first-child{padding:50px 0}.heroimg{min-height:520px}}
-@media(max-width:600px){.hero{grid-template-columns:1fr;padding:50px 24px 0!important}.hero>div:first-child{padding:0 0 30px}.heroimg{min-height:420px;margin:0 -24px;width:calc(100% + 48px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)}}
+@media(max-width:600px){
+  .hero{grid-template-columns:1fr;position:relative;padding:0 20px!important;min-height:640px!important;align-items:end;isolation:isolate}
+  .hero>div:first-child{position:relative;z-index:2;padding:0 0 44px!important}
+  .heroimg{position:absolute;inset:0;z-index:0;width:100%!important;height:100%!important;min-height:0!important;max-height:none;margin:0!important;object-fit:cover;object-position:center top;-webkit-mask-image:none;mask-image:none}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(20,18,17,.97) 0%,rgba(20,18,17,.85) 38%,rgba(20,18,17,.25) 70%,rgba(20,18,17,.1) 100%)}
+}
 
 /* ---------- responsive ---------- */
 img{max-width:100%}
